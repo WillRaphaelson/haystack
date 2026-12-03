@@ -1,0 +1,17 @@
+{
+  "id": "a-b-example",
+  "title": "A link to the failing state",
+  "description": "Open the affected and fixed previews from the same prepared checkpoint.",
+  "project": "your-railway-project-id",
+  "environment": "your-railway-environment-id",
+  "checkpoint": "your-prepared-checkpoint",
+  "port": 3080,
+  "idleMinutes": 5,
+  "forwardEnv": [],
+  "healthPath": "/__haystack/health",
+  "entryPath": "/__haystack/start",
+  "variants": [
+    { "key": "before", "label": "Affected build", "revision": "affected-git-sha", "start": "nohup /opt/repro/start before >/tmp/haystack.log 2>&1 &" },
+    { "key": "fixed", "label": "Fixed build", "revision": "fixed-git-sha", "start": "nohup /opt/repro/start fixed >/tmp/haystack.log 2>&1 &" }
+  ]
+}
